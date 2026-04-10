@@ -1,0 +1,13 @@
+<h2>Admin Dashboard</h2>
+<div id="users"></div>
+
+<script>
+db.collection("users").onSnapshot(snapshot => {
+  let output = "";
+  snapshot.forEach(doc => {
+    let data = doc.data();
+    output += "<p>" + data.name + " - " + data.email + "</p>";
+  });
+  document.getElementById("users").innerHTML = output;
+});
+</script>

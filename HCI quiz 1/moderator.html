@@ -1,0 +1,12 @@
+<h2>Moderator Panel</h2>
+<div id="questions"></div>
+
+<script>
+db.collection("questions").onSnapshot(snapshot => {
+  let output = "";
+  snapshot.forEach(doc => {
+    output += "<p>" + doc.data().question + "</p>";
+  });
+  document.getElementById("questions").innerHTML = output;
+});
+</script>
